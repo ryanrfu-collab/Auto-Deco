@@ -1,0 +1,29 @@
+name: Build Geode Mod
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Mod for 2.2081
+        uses: geode-sdk/build-geode-mod@v2
+        with:
+          geode: v5.6.0
+          sdk: v5.6.0
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-auto-deco-${{ matrix.os }}
+          path: build/*.geode
