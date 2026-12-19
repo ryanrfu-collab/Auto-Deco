@@ -1,0 +1,13 @@
+{
+	"geode": "v5.6.0",
+	"gd": {
+		"win": "2.2081",
+		"mac": "2.2081",
+		"android": "2.2081"
+	},
+	"version": "v1.0.0",
+	"id": "custom.ai-auto-deco",
+	"name": "AI Auto Deco",
+	"developer": "GDPS Creator",
+	"description": "Built-in offline AI decoration generator for Geometry Dash 2.2081."
+}
