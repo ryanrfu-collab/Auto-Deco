@@ -7,23 +7,20 @@ on:
 
 jobs:
   build:
-    strategy:
-      matrix:
-        os: [windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
 
       - name: Build Mod for 2.2081
-        uses: geode-sdk/build-geode-mod@v2
+        id: build
+        uses: geode-sdk/build-geode-mod@main
         with:
-          geode: v5.6.0
-          sdk: v5.6.0
+          sdk: v5.11.2
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ai-auto-deco-${{ matrix.os }}
-          path: build/*.geode
+          name: ai-auto-deco-win
+          path: ${{ steps.build.outputs.build-output }}
